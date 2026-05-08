@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>منصة الساحل | تقييم الجودة الشاملة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@400..700&family=Tajawal:wght@300;400;500;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg: #F4F1EA;
+    --bg-2: #EDE7DA;
+    --paper: #FBF9F4;
+    --ink: #1B2A24;
+    --ink-soft:#3A4A41;
+    --muted:#7A8579;
+    --line:#D9D2BF;
+    --line-soft:#E6DFCF;
+    --emerald:#0F4D3A;
+    --emerald-2:#176A4F;
+    --emerald-soft:#E3EDE6;
+    --gold:#B08D2E;
+    --gold-soft:#F4ECCF;
+    --rose:#A53A2A;
+    --rose-soft:#F4DAD3;
+    --sand:#C9A96A;
+    --shadow: 0 1px 2px rgba(15,77,58,.06), 0 8px 30px rgba(15,77,58,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;font-feature-settings:"ss01";-webkit-font-smoothing:antialiased}
+  .display{font-family:"Reem Kufi Fun",serif;letter-spacing:-.01em}
+  .serif{font-family:"Amiri",serif}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  a{color:inherit;text-decoration:none}
+  /* ============ ARABIC PATTERN BACKDROP ============ */
+  .pattern{
+    background-image:
+      radial-gradient(circle at 0 0, rgba(15,77,58,.04) 1px, transparent 1.4px),
+      radial-gradient(circle at 12px 12px, rgba(176,141,46,.05) 1px, transparent 1.4px);
+    background-size:24px 24px,24px 24px;
+  }
+  /* ============ LOGIN ============ */
+  .login-shell{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:var(--bg)}
+  .login-art{
+    background:
+      radial-gradient(900px 600px at 100% 0%, rgba(176,141,46,.18), transparent 60%),
+      radial-gradient(700px 500px at 0% 100%, rgba(15,77,58,.55), transparent 60%),
+      linear-gradient(180deg,#0B3A2C 0%,#0F4D3A 100%);
+    color:#F1E9CF;position:relative;overflow:hidden;padding:48px;display:flex;flex-direction:column;justify-content:space-between
+  }
+  .login-art::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(45deg, rgba(241,233,207,.04) 25%, transparent 25%, transparent 75%, rgba(241,233,207,.04) 75%),
+      linear-gradient(-45deg, rgba(241,233,207,.04) 25%, transparent 25%, transparent 75%, rgba(241,233,207,.04) 75%);
+    background-size:28px 28px;opacity:.5;pointer-events:none
+  }
+  .crest{width:84px;height:84px;border-radius:50%;border:1.5px solid rgba(241,233,207,.45);display:grid;place-items:center;position:relative;z-index:1}
+  .crest svg{width:42px;height:42px;color:#E8D08A}
+  .login-art h1{font-family:"Reem Kufi Fun",serif;font-size:54px;line-height:1.1;margin:24px 0 14px;color:#F4ECCF;font-weight:600;position:relative;z-index:1}
+  .login-art h1 em{color:#E8D08A;font-style:normal}
+  .login-art p{position:relative;z-index:1;max-width:480px;color:#D8CFB1;font-size:17px;line-height:1.8}
+  .login-foot{position:relative;z-index:1;display:flex;gap:28px;align-items:center;color:#B8AC85;font-size:13px;border-top:1px solid rgba(241,233,207,.12);padding-top:20px}
+  .login-foot .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(241,233,207,.18);border-radius:100px;color:#E8D08A;font-size:12px}
+  .dot{width:6px;height:6px;border-radius:50%;background:#E8D08A;display:inline-block}
+
+  .login-form-wrap{display:flex;align-items:center;justify-content:center;padding:40px 56px}
+  .login-form{width:100%;max-width:460px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;font-weight:700;margin-bottom:14px}
+  .login-form h2{font-family:"Reem Kufi Fun",serif;font-size:34px;margin:0 0 8px;font-weight:600;color:var(--ink)}
+  .login-form .sub{color:var(--muted);font-size:15px;margin-bottom:32px;line-height:1.7}
+  label.field{display:block;margin-bottom:18px}
+  label.field .lbl{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:8px}
+  input[type=text],input[type=password],input[type=email],select,textarea{
+    width:100%;background:var(--paper);border:1px solid var(--line);border-radius:10px;
+    padding:13px 16px;font-family:inherit;font-size:15px;color:var(--ink);
+    transition:border-color .15s,box-shadow .15s;font-feature-settings:"ss01"
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 3px rgba(15,77,58,.12)}
+  .role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+  .role-pill{padding:11px 8px;background:var(--paper);border:1px solid var(--line);border-radius:9px;font-size:12.5px;font-weight:500;text-align:center;color:var(--ink-soft);transition:all .15s;line-height:1.3}
+  .role-pill:hover{border-color:var(--emerald);background:#fff}
+  .role-pill.active{background:var(--emerald);border-color:var(--emerald);color:#F1E9CF;box-shadow:0 4px 14px rgba(15,77,58,.25)}
+  .btn-primary{width:100%;background:var(--emerald);color:#F1E9CF;padding:14px;border-radius:10px;font-weight:700;font-size:15px;margin-top:24px;letter-spacing:.01em;transition:background .15s,transform .05s}
+  .btn-primary:hover{background:var(--emerald-2)}
+  .btn-primary:active{transform:translateY(1px)}
+  .login-meta{margin-top:22px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+  .link{color:var(--emerald);font-weight:600}
+
+  /* ============ APP SHELL ============ */
+  .app{display:none;min-height:100vh;background:var(--bg)}
+  .app.show{display:grid;grid-template-columns:280px 1fr}
+  aside{
+    background:var(--paper);border-inline-start:1px solid var(--line-soft);
+    height:100vh;position:sticky;top:0;display:flex;flex-direction:column;overflow:hidden
+  }
+  .brand{padding:22px 22px 18px;border-bottom:1px solid var(--line-soft);display:flex;gap:12px;align-items:center}
+  .brand .mark{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#0F4D3A,#176A4F);display:grid;place-items:center;color:#E8D08A;flex-shrink:0;box-shadow:0 4px 12px rgba(15,77,58,.18)}
+  .brand .mark svg{width:22px;height:22px}
+  .brand .name{font-family:"Reem Kufi Fun",serif;font-size:18px;font-weight:600;color:var(--ink);line-height:1.1}
+  .brand .tag{font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:.05em}
+  .nav{padding:14px 12px;flex:1;overflow-y:auto}
+  .nav-section{font-size:10.5px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;font-weight:700;margin:14px 12px 8px}
+  .nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:8px;color:var(--ink-soft);font-size:14px;font-weight:500;margin-bottom:2px;transition:background .12s,color .12s;cursor:pointer}
+  .nav a:hover{background:var(--bg-2);color:var(--ink)}
+  .nav a.active{background:var(--emerald);color:#F1E9CF;font-weight:600;box-shadow:0 2px 8px rgba(15,77,58,.22)}
+  .nav a.active .nav-ico{color:#E8D08A}
+  .nav-ico{width:18px;height:18px;flex-shrink:0;color:var(--muted)}
+  .nav a.active .nav-ico{color:#E8D08A}
+  .nav-badge{margin-inline-start:auto;background:var(--gold-soft);color:var(--gold);font-size:11px;font-weight:700;padding:2px 7px;border-radius:100px}
+  .nav a.active .nav-badge{background:rgba(232,208,138,.2);color:#E8D08A}
+  .user-card{padding:16px;border-top:1px solid var(--line-soft);display:flex;gap:12px;align-items:center}
+  .avatar{width:38px;height:38px;border-radius:10px;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:14px;flex-shrink:0}
+  .user-name{font-size:14px;font-weight:700;color:var(--ink);line-height:1.2}
+  .user-role{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .logout{margin-inline-start:auto;color:var(--muted);padding:6px;border-radius:6px}
+  .logout:hover{background:var(--bg-2);color:var(--rose)}
+
+  main{padding:0;overflow-x:hidden}
+  .topbar{
+    display:flex;align-items:center;gap:16px;padding:18px 32px;
+    background:var(--paper);border-bottom:1px solid var(--line-soft);position:sticky;top:0;z-index:10
+  }
+  .crumbs{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .crumbs strong{color:var(--ink);font-weight:700}
+  .top-actions{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+  .icon-btn{width:38px;height:38px;border-radius:9px;background:var(--bg-2);display:grid;place-items:center;color:var(--ink-soft);transition:background .12s}
+  .icon-btn:hover{background:var(--line-soft)}
+  .icon-btn svg{width:18px;height:18px}
+  .pill{padding:7px 14px;border-radius:100px;font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);display:inline-flex;align-items:center;gap:6px}
+  .pill.live{border-color:var(--emerald);color:var(--emerald);background:var(--emerald-soft)}
+  .pill.live .dot{background:var(--emerald);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+  /* ============ PAGE ============ */
+  .page{padding:30px 32px 60px;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .page-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:26px;border-bottom:1px solid var(--line-soft);padding-bottom:22px}
+  .page-head h1{font-family:"Reem Kufi Fun",serif;font-size:34px;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+  .page-head .desc{color:var(--muted);font-size:14.5px;max-width:680px;line-height:1.7}
+  .btn{padding:10px 18px;border-radius:9px;font-weight:600;font-size:13.5px;transition:all .12s;border:1px solid transparent;display:inline-flex;align-items:center;gap:8px}
+  .btn-emerald{background:var(--emerald);color:#F1E9CF}
+  .btn-emerald:hover{background:var(--emerald-2)}
+  .btn-ghost{background:var(--paper);border-color:var(--line);color:var(--ink-soft)}
+  .btn-ghost:hover{background:var(--bg-2)}
+  .btn svg{width:15px;height:15px}
+
+  /* ============ CARDS ============ */
+  .card{background:var(--paper);border:1px solid var(--line-soft);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+  .card-head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .card-title{font-family:"Reem Kufi Fun",serif;font-size:18px;font-weight:600;margin:0;color:var(--ink)}
+  .card-sub{font-size:13px;color:var(--muted);margin-top:3px}
+
+  /* KPI strip */
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+  .kpi{
+    background:var(--paper);border:1px solid var(--line-soft);border-radius:14px;padding:18px 20px;position:relative;overflow:hidden;
+    box-shadow:var(--shadow)
+  }
+  .kpi::before{content:"";position:absolute;inset-inline-start:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:var(--emerald)}
+  .kpi.gold::before{background:var(--gold)}
+  .kpi.rose::before{background:var(--rose)}
+  .kpi.sand::before{background:var(--sand)}
+  .kpi-label{font-size:12.5px;color:var(--muted);font-weight:500;letter-spacing:.02em;margin-bottom:8px}
+  .kpi-val{font-family:"Reem Kufi Fun",serif;font-size:34px;font-weight:600;color:var(--ink);line-height:1;letter-spacing:-.02em}
+  .kpi-val .unit{font-size:16px;color:var(--muted);font-weight:400;margin-inline-start:4px}
+  .kpi-meta{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px}
+  .delta{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:100px;font-weight:700;font-size:11.5px}
+  .delta.up{background:var(--emerald-soft);color:var(--emerald)}
+  .delta.dn{background:var(--rose-soft);color:var(--rose)}
+  .delta.neu{background:var(--gold-soft);color:var(--gold)}
+  .kpi-meta span{color:var(--muted)}
+
+  /* Layout helpers */
+  .row{display:grid;gap:18px;margin-bottom:18px}
+  .row.two{grid-template-columns:2fr 1fr}
+  .row.three{grid-template-columns:repeat(3,1fr)}
+  .row.balanced{grid-template-columns:1fr 1fr}
+
+  /* Domains list (ETEC) */
+  .domain{
+    border:1px solid var(--line-soft);border-radius:12px;padding:16px;margin-bottom:10px;
+    display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;
+    background:var(--paper);transition:border-color .12s,transform .08s
+  }
+  .domain:hover{border-color:var(--emerald)}
+  .domain-num{
+    width:42px;height:42px;border-radius:10px;background:var(--emerald-soft);
+    color:var(--emerald);display:grid;place-items:center;font-family:"Reem Kufi Fun",serif;font-size:18px;font-weight:700
+  }
+  .domain-name{font-weight:700;font-size:15px;color:var(--ink)}
+  .domain-meta{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .domain-bar{width:140px;height:7px;background:var(--bg-2);border-radius:100px;overflow:hidden;position:relative}
+  .domain-bar i{display:block;height:100%;background:linear-gradient(90deg,#176A4F,#0F4D3A);border-radius:100px}
+  .domain-score{font-family:"Reem Kufi Fun",serif;font-size:22px;font-weight:600;color:var(--ink);min-width:54px;text-align:end}
+  .domain-score small{font-size:12px;color:var(--muted);font-weight:400}
+  .grade{display:inline-block;padding:3px 9px;border-radius:6px;font-size:11.5px;font-weight:700;margin-top:4px}
+  .grade.excellent{background:var(--emerald-soft);color:var(--emerald)}
+  .grade.good{background:var(--gold-soft);color:var(--gold)}
+  .grade.fair{background:#F2E0D5;color:#A85E2E}
+  .grade.weak{background:var(--rose-soft);color:var(--rose)}
+
+  /* Tables */
+  table{width:100%;border-collapse:collapse}
+  thead th{text-align:start;font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:11px 12px;border-bottom:1px solid var(--line-soft);background:var(--bg-2)}
+  tbody td{padding:13px 12px;border-bottom:1px solid var(--line-soft);font-size:13.5px;color:var(--ink-soft);vertical-align:middle}
+  tbody tr:hover{background:var(--bg)}
+  tbody tr:last-child td{border-bottom:0}
+  .tag{display:inline-block;padding:3px 9px;border-radius:6px;font-size:11.5px;font-weight:600}
+  .tag.green{background:var(--emerald-soft);color:var(--emerald)}
+  .tag.gold{background:var(--gold-soft);color:var(--gold)}
+  .tag.red{background:var(--rose-soft);color:var(--rose)}
+  .tag.gray{background:var(--bg-2);color:var(--muted)}
+
+  /* Initiative cards */
+  .init-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .init{border:1px solid var(--line-soft);border-radius:12px;padding:16px;background:var(--paper)}
+  .init-head{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:10px}
+  .init-name{font-weight:700;font-size:14.5px;color:var(--ink)}
+  .init-owner{font-size:12px;color:var(--muted);margin-top:3px}
+  .init-bar{height:6px;background:var(--bg-2);border-radius:100px;overflow:hidden;margin-top:10px}
+  .init-bar i{display:block;height:100%;border-radius:100px;background:linear-gradient(90deg,var(--gold),var(--emerald))}
+  .init-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
+
+  /* Charts */
+  .chart-wrap{position:relative;height:260px}
+  .chart-wrap.tall{height:320px}
+
+  /* Tabs */
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line-soft);margin-bottom:20px;overflow-x:auto}
+  .tab{padding:10px 16px;font-size:13.5px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:color .12s}
+  .tab:hover{color:var(--ink)}
+  .tab.active{color:var(--emerald);border-color:var(--emerald)}
+
+  /* Standard accordion */
+  .standard{border:1px solid var(--line-soft);border-radius:10px;margin-bottom:8px;background:var(--paper);overflow:hidden}
+  .standard-head{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:12px 16px;cursor:pointer}
+  .standard-head:hover{background:var(--bg-2)}
+  .standard-num{width:30px;height:30px;border-radius:7px;background:var(--bg-2);display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--ink-soft)}
+  .standard-title{font-size:13.5px;font-weight:600;color:var(--ink)}
+  .standard-score{font-family:"Reem Kufi Fun",serif;font-size:18px;font-weight:600;color:var(--emerald);min-width:50px;text-align:end}
+  .chev{width:18px;height:18px;color:var(--muted);transition:transform .2s}
+  .standard.open .chev{transform:rotate(-180deg)}
+  .standard-body{display:none;padding:0 16px 16px;border-top:1px solid var(--line-soft);background:var(--bg)}
+  .standard.open .standard-body{display:block;animation:fade .2s}
+  .indicator{padding:11px 0;border-bottom:1px dashed var(--line-soft);display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;font-size:13px}
+  .indicator:last-child{border-bottom:0}
+  .ind-text{color:var(--ink-soft)}
+  .ind-evidence{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .ind-rate{display:flex;gap:3px}
+  .ind-rate i{width:18px;height:18px;border-radius:4px;background:var(--bg-2);display:grid;place-items:center;font-size:11px;color:var(--muted)}
+  .ind-rate i.on{background:var(--emerald);color:#E8D08A}
+
+  /* NAFES section */
+  .nafes-hero{background:linear-gradient(135deg,#0F4D3A,#176A4F);color:#F1E9CF;border-radius:16px;padding:28px;position:relative;overflow:hidden;margin-bottom:18px}
+  .nafes-hero::before{content:"";position:absolute;top:-40%;left:-10%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(232,208,138,.18),transparent 70%)}
+  .nafes-hero h3{font-family:"Reem Kufi Fun",serif;font-size:26px;margin:0 0 6px;color:#F4ECCF;position:relative}
+  .nafes-hero p{font-size:14px;color:#D8CFB1;margin:0;max-width:620px;line-height:1.7;position:relative}
+  .nafes-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px;position:relative}
+  .nafes-stat .label{font-size:12px;color:#B8AC85;letter-spacing:.04em;margin-bottom:6px}
+  .nafes-stat .num{font-family:"Reem Kufi Fun",serif;font-size:38px;color:#E8D08A;line-height:1;font-weight:600}
+  .nafes-stat .note{font-size:12px;color:#A89C72;margin-top:5px}
+  .subj-row{display:grid;grid-template-columns:140px 1fr 70px 80px;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px}
+  .subj-row:last-child{border:0}
+  .subj-bar{height:8px;background:var(--bg-2);border-radius:100px;overflow:hidden;position:relative}
+  .subj-bar i{display:block;height:100%;border-radius:100px}
+
+  /* Plans timeline */
+  .timeline{position:relative;padding-inline-start:20px}
+  .timeline::before{content:"";position:absolute;inset-inline-start:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl-item{position:relative;padding-bottom:18px}
+  .tl-item::before{content:"";position:absolute;inset-inline-start:-21px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2.5px solid var(--emerald)}
+  .tl-item.done::before{background:var(--emerald)}
+  .tl-item.late::before{border-color:var(--rose);background:var(--rose-soft)}
+  .tl-date{font-size:12px;color:var(--muted);font-weight:600}
+  .tl-title{font-size:14px;font-weight:700;color:var(--ink);margin:3px 0}
+  .tl-desc{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+
+  /* Staff cards */
+  .staff-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+  .staff{border:1px solid var(--line-soft);border-radius:12px;padding:16px;background:var(--paper);transition:border-color .12s}
+  .staff:hover{border-color:var(--emerald)}
+  .staff-top{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+  .staff-avatar{width:46px;height:46px;border-radius:11px;background:linear-gradient(135deg,var(--emerald),var(--emerald-2));color:#E8D08A;display:grid;place-items:center;font-weight:700;font-size:15px;flex-shrink:0}
+  .staff-name{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.2}
+  .staff-pos{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .staff-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:12px;border-top:1px dashed var(--line-soft)}
+  .staff-stat{text-align:center}
+  .staff-stat .v{font-family:"Reem Kufi Fun",serif;font-size:18px;font-weight:600;color:var(--emerald)}
+  .staff-stat .l{font-size:10.5px;color:var(--muted);margin-top:2px}
+
+  /* Improvement card */
+  .imp-card{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line-soft);border-radius:12px;background:var(--paper);margin-bottom:8px}
+  .imp-icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex-shrink:0}
+  .imp-icon.urgent{background:var(--rose-soft);color:var(--rose)}
+  .imp-icon.normal{background:var(--gold-soft);color:var(--gold)}
+  .imp-icon.done{background:var(--emerald-soft);color:var(--emerald)}
+  .imp-name{font-size:14px;font-weight:700;color:var(--ink)}
+  .imp-meta{font-size:12px;color:var(--muted);margin-top:3px}
+
+  /* Filter row */
+  .filter-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .search{flex:1;min-width:240px;position:relative}
+  .search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+  .search input{padding-inline-start:40px}
+
+  /* Hidden by default for accessibility, shown via class */
+  .view{display:none}
+  .view.active{display:block}
+
+  /* Scrollbar */
+  ::-webkit-scrollbar{width:9px;height:9px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:var(--line);border-radius:100px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+
+  /* ============ GOOGLE DRIVE INTEGRATION ============ */
+  .drive-banner{
+    display:flex;align-items:center;gap:14px;padding:12px 18px;
+    background:linear-gradient(90deg,rgba(15,77,58,.04),rgba(176,141,46,.05));
+    border:1px solid var(--line-soft);border-radius:10px;margin-bottom:22px
+  }
+  .drive-logo{width:32px;height:32px;border-radius:8px;background:#fff;display:grid;place-items:center;flex-shrink:0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .drive-logo svg{width:20px;height:20px}
+  .drive-banner .info{flex:1}
+  .drive-banner .info b{display:block;font-size:13.5px;color:var(--ink);font-weight:700}
+  .drive-banner .info span{font-size:12px;color:var(--muted)}
+  .drive-banner .conn-dot{width:8px;height:8px;border-radius:50%;background:#22A06B;display:inline-block;margin-inline-end:4px;animation:pulse 2s infinite}
+  .drive-actions{display:flex;gap:8px;flex-shrink:0}
+  .btn-drive{
+    padding:8px 14px;border-radius:8px;font-weight:600;font-size:12.5px;
+    background:#fff;border:1px solid var(--line);color:var(--ink-soft);
+    display:inline-flex;align-items:center;gap:6px;transition:all .12s
+  }
+  .btn-drive:hover{border-color:#1A73E8;color:#1A73E8;background:#F8FAFE}
+  .btn-drive svg{width:14px;height:14px}
+  .btn-drive.primary{background:#1A73E8;color:#fff;border-color:#1A73E8}
+  .btn-drive.primary:hover{background:#1557B0;color:#fff}
+
+  /* Drive embed */
+  .drive-embed{
+    width:100%;height:560px;border:1px solid var(--line-soft);border-radius:12px;
+    background:var(--paper);overflow:hidden;margin-top:14px
+  }
+  .drive-embed iframe{width:100%;height:100%;border:0;display:block}
+
+  /* Drive hub grid */
+  .drive-hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  .drive-folder{
+    background:var(--paper);border:1px solid var(--line-soft);border-radius:14px;padding:20px;
+    transition:all .15s;cursor:pointer;position:relative;overflow:hidden
+  }
+  .drive-folder:hover{border-color:var(--emerald);transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,77,58,.08)}
+  .drive-folder::before{
+    content:"";position:absolute;top:0;inset-inline-end:0;width:80px;height:80px;
+    background:radial-gradient(circle at top right,rgba(176,141,46,.08),transparent 70%);
+    pointer-events:none
+  }
+  .folder-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .folder-icon{
+    width:46px;height:46px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;
+    background:linear-gradient(135deg,#FCC21B,#F9AB00);position:relative
+  }
+  .folder-icon svg{width:24px;height:24px;color:#fff}
+  .folder-num{
+    position:absolute;top:-6px;inset-inline-start:-6px;width:22px;height:22px;border-radius:50%;
+    background:var(--emerald);color:#E8D08A;font-family:"Reem Kufi Fun",serif;font-size:11px;
+    font-weight:700;display:grid;place-items:center;border:2px solid var(--paper)
+  }
+  .folder-name{font-size:15px;font-weight:700;color:var(--ink);line-height:1.3}
+  .folder-desc{font-size:12px;color:var(--muted);margin-top:3px}
+  .folder-stats{
+    display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px dashed var(--line-soft);
+    font-size:12px;color:var(--muted)
+  }
+  .folder-stats svg{width:13px;height:13px}
+  .folder-actions{display:flex;gap:6px;margin-top:12px}
+  .folder-actions .btn-drive{flex:1;justify-content:center;font-size:12px;padding:7px 8px}
+
+  /* Drive status pill in topbar */
+  .drive-pill{
+    display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:100px;
+    background:#fff;border:1px solid var(--line);font-size:12px;color:var(--ink-soft);font-weight:600
+  }
+  .drive-pill svg{width:14px;height:14px}
+  .drive-pill .conn-dot{width:7px;height:7px;border-radius:50%;background:#22A06B;animation:pulse 2s infinite}
+
+  /* Responsive */
+  @media (max-width: 1100px){
+    .login-shell{grid-template-columns:1fr}
+    .login-art{display:none}
+    .kpi-grid{grid-template-columns:repeat(2,1fr)}
+    .row.two,.row.three,.row.balanced{grid-template-columns:1fr}
+    .init-grid{grid-template-columns:1fr}
+    .app.show{grid-template-columns:1fr}
+    aside{position:fixed;inset-inline-start:-280px;z-index:50;transition:inset-inline-start .2s}
+    aside.show{inset-inline-start:0}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<section id="login" class="login-shell pattern">
+  <div class="login-art">
+    <div>
+      <div class="crest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2L3 7v6c0 5 3.8 9.4 9 11 5.2-1.6 9-6 9-11V7l-9-5z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <h1>منصة <em>الساحل</em><br/>للجودة الشاملة</h1>
+      <p>منظومة رقمية متكاملة لتحليل العمليات الداخلية، وتقييم الخطط التشغيلية وخطط المقررات في ضوء معايير هيئة تقويم التعليم والتدريب — مدرسة الساحل الأهلية، القسم الابتدائي.</p>
+    </div>
+    <div class="login-foot">
+      <span class="badge"><span class="dot"></span>إدارة تعليم جدة</span>
+      <span>هيئة التقويم والتدريب</span>
+      <span>اختبارات نافس</span>
+    </div>
+  </div>
+
+  <div class="login-form-wrap">
+    <form class="login-form" onsubmit="event.preventDefault(); enterApp();">
+      <div class="eyebrow">تسجيل الدخول · النسخة 4.7</div>
+      <h2>أهلًا بك في المنصة</h2>
+      <div class="sub">اختر دورك في المدرسة وادخل بياناتك للوصول إلى لوحة التحكم الخاصة بك.</div>
+
+      <label class="field">
+        <span class="lbl">اسم المستخدم / الرقم الوظيفي</span>
+        <input type="text" id="lg-user" value="m.alharbi@alsahel.edu.sa" />
+      </label>
+      <label class="field">
+        <span class="lbl">كلمة المرور</span>
+        <input type="password" id="lg-pass" value="••••••••••" />
+      </label>
+
+      <div class="lbl" style="font-size:13px;font-weight:600;color:var(--ink-soft);margin:6px 0 8px">الدور الوظيفي</div>
+      <div class="role-grid" id="role-grid">
+        <button type="button" class="role-pill active" data-role="owner">مشرف عام (مالك)</button>
+        <button type="button" class="role-pill" data-role="principal">مدير المدرسة</button>
+        <button type="button" class="role-pill" data-role="quality">أخصائي الجودة</button>
+        <button type="button" class="role-pill" data-role="vice">وكيل المدرسة</button>
+        <button type="button" class="role-pill" data-role="supervisor">مشرف تربوي</button>
+        <button type="button" class="role-pill" data-role="activity">رائد النشاط</button>
+        <button type="button" class="role-pill" data-role="counselor">موجه طلابي</button>
+        <button type="button" class="role-pill" data-role="teacher">معلم</button>
+        <button type="button" class="role-pill" data-role="admin">إداري</button>
+      </div>
+
+      <button type="submit" class="btn-primary">دخول إلى لوحة التحكم</button>
+      <div class="login-meta">
+        <span>تواجه مشكلة؟ <a class="link">تواصل مع أخصائي الجودة</a></span>
+        <span>v4.7</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= APP ================= -->
+<div class="app" id="app">
+  <aside id="aside">
+    <div class="brand">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L3 7v6c0 5 3.8 9.4 9 11 5.2-1.6 9-6 9-11V7l-9-5z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div>
+        <div class="name">منصة الساحل</div>
+        <div class="tag">للجودة الشاملة · ابتدائي</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <div class="nav-section">الرئيسية</div>
+      <a class="active" data-view="dashboard">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        لوحة التحكم
+      </a>
+      <a data-view="standards">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l9 4-9 4-9-4 9-4z"/><path d="M3 10l9 4 9-4"/><path d="M3 14l9 4 9-4"/></svg>
+        معايير هيئة التقويم
+        <span class="nav-badge">٦</span>
+      </a>
+      <a data-view="operational">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 4v3M16 4v3"/></svg>
+        الخطة التشغيلية
+      </a>
+      <a data-view="course">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h11a4 4 0 014 4v12H8a4 4 0 01-4-4V4z"/><path d="M4 16a4 4 0 014-4h11"/></svg>
+        خطط المقررات
+      </a>
+      <a data-view="nafes">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-7"/></svg>
+        اختبارات نافس
+      </a>
+
+      <div class="nav-section">العمليات</div>
+      <a data-view="staff">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg>
+        الكادر التعليمي
+        <span class="nav-badge">٤٢</span>
+      </a>
+      <a data-view="improvement">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12a9 9 0 0114-7"/><path d="M21 12a9 9 0 01-14 7"/><path d="M21 5v5h-5M3 19v-5h5"/></svg>
+        خطط التحسين
+      </a>
+      <a data-view="activity">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 11l7-7 7 7"/><path d="M5 19l7-7 7 7"/></svg>
+        النشاط الطلابي
+      </a>
+      <a data-view="counseling">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.4 8.4 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.4 8.4 0 013.8-.9h.5a8.5 8.5 0 018 8v.5z"/></svg>
+        التوجيه الطلابي
+      </a>
+      <a data-view="reports">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        التقارير
+      </a>
+
+      <div class="nav-section">التخزين السحابي</div>
+      <a data-view="drive">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+        مكتبة درايف
+        <span class="nav-badge">٩</span>
+      </a>
+    </nav>
+
+    <div class="user-card">
+      <div class="avatar" id="user-avatar">م.ح</div>
+      <div>
+        <div class="user-name" id="user-name">د. محمد الحربي</div>
+        <div class="user-role" id="user-role">المشرف العام (المالك)</div>
+      </div>
+      <button class="logout" onclick="logout()" title="خروج">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="crumbs">
+        <span>مدرسة الساحل الأهلية</span>
+        <span>›</span>
+        <strong id="crumb">لوحة التحكم</strong>
+      </div>
+      <div class="top-actions">
+        <span class="drive-pill"><span class="conn-dot"></span>
+          <svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>
+          متصل بدرايف
+        </span>
+        <span class="pill live"><span class="dot"></span>الفصل الأول · ١٤٤٧هـ</span>
+        <button class="icon-btn" title="بحث">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn" title="إشعارات">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========== DASHBOARD ========== -->
+    <section class="page view active" id="view-dashboard">
+      <div class="page-head">
+        <div>
+          <h1>لوحة التقييم العام</h1>
+          <div class="desc">نظرة شاملة على أداء المدرسة وفق معايير هيئة تقويم التعليم والتدريب، مع متابعة لحظية لمؤشرات الجودة والخطة التشغيلية لعام ١٤٤٧هـ.</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            تصدير PDF
+          </button>
+          <button class="btn btn-emerald">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            تقييم جديد
+          </button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">نسبة الجودة الإجمالية</div>
+          <div class="kpi-val">٨٧.٤<span class="unit">٪</span></div>
+          <div class="kpi-meta"><span class="delta up">▲ ٤.٢٪</span><span>عن الفصل السابق</span></div>
+        </div>
+        <div class="kpi gold">
+          <div class="kpi-label">إنجاز الخطة التشغيلية</div>
+          <div class="kpi-val">٧٢<span class="unit">٪</span></div>
+          <div class="kpi-meta"><span class="delta up">▲ ١١٪</span><span>٤٧ مبادرة من ٦٥</span></div>
+        </div>
+        <div class="kpi sand">
+          <div class="kpi-label">نتائج نافس · رياضيات</div>
+          <div class="kpi-val">٦٨<span class="unit">٪</span></div>
+          <div class="kpi-meta"><span class="delta up">▲ ٦٪</span><span>أعلى من المتوسط الوطني</span></div>
+        </div>
+        <div class="kpi rose">
+          <div class="kpi-label">مؤشرات تحت الملاحظة</div>
+          <div class="kpi-val">٧</div>
+          <div class="kpi-meta"><span class="delta dn">▼ ٢</span><span>تحتاج خطة تحسين</span></div>
+        </div>
+      </div>
+
+      <div class="drive-banner">
+        <div class="drive-logo"><svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg></div>
+        <div class="info"><b><span class="conn-dot"></span>منصة الساحل متصلة بـ Google Drive المدرسة</b><span>٩ مجلدات رئيسية · ٢٤ مجلدًا فرعيًا · جميع ملفات المدرسة في مكان واحد</span></div>
+        <div class="drive-actions">
+          <button class="btn-drive primary" onclick="go('drive')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>مكتبة درايف الكاملة</button>
+        </div>
+      </div>
+
+      <div class="row two">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">أداء المعايير الستة · هيئة التقويم</h3>
+              <div class="card-sub">تقييم الفصل الدراسي الحالي مقارنةً بالفصل السابق</div>
+            </div>
+            <button class="btn btn-ghost" onclick="go('standards')">عرض التفاصيل</button>
+          </div>
+          <div class="chart-wrap tall"><canvas id="ch-radar"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">توزع الإنجاز</h3>
+              <div class="card-sub">حسب المحاور التشغيلية</div>
+            </div>
+          </div>
+          <div class="chart-wrap tall"><canvas id="ch-doughnut"></canvas></div>
+        </div>
+      </div>
+
+      <div class="row two">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">منحنى التحسن خلال العام</h3>
+              <div class="card-sub">مقارنة بين الجودة الإجمالية وإنجاز الخطة شهريًا</div>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="ch-line"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">تنبيهات ذكية</h3>
+              <div class="card-sub">من محرك التحليل التلقائي</div>
+            </div>
+          </div>
+          <div class="imp-card">
+            <div class="imp-icon urgent">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/></svg>
+            </div>
+            <div>
+              <div class="imp-name">تأخر تسليم خطة مقرر العلوم - الصف الرابع</div>
+              <div class="imp-meta">المعنية: أ. ريم القحطاني · متأخر ٤ أيام</div>
+            </div>
+            <span class="tag red">عاجل</span>
+          </div>
+          <div class="imp-card">
+            <div class="imp-icon normal">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+            </div>
+            <div>
+              <div class="imp-name">انخفاض حضور إثرائي السبت</div>
+              <div class="imp-meta">٢٢٪ تراجع · الأسابيع الثلاثة الماضية</div>
+            </div>
+            <span class="tag gold">متابعة</span>
+          </div>
+          <div class="imp-card">
+            <div class="imp-icon done">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+            </div>
+            <div>
+              <div class="imp-name">اعتماد البرنامج التطويري للمعلمين</div>
+              <div class="imp-meta">٣٢ معلمًا أكملوا ١٢٠ ساعة تدريب</div>
+            </div>
+            <span class="tag green">مكتمل</span>
+          </div>
+          <div class="imp-card">
+            <div class="imp-icon normal">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 4v3M16 4v3"/></svg>
+            </div>
+            <div>
+              <div class="imp-name">اقتراب موعد تقييم منتصف العام</div>
+              <div class="imp-meta">١٨ يومًا · جمع الشواهد بنسبة ٦٤٪</div>
+            </div>
+            <span class="tag gold">قادم</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== STANDARDS (ETEC) ========== -->
+    <section class="page view" id="view-standards">
+      <div class="page-head">
+        <div>
+          <h1>معايير هيئة تقويم التعليم والتدريب</h1>
+          <div class="desc">المجالات الستة الرئيسية لاعتماد المدارس مع المعايير الفرعية ومؤشرات الأداء وشواهد التحقق المرتبطة بكل مؤشر.</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost">دليل المعايير</button>
+          <button class="btn btn-emerald">رفع شواهد</button>
+        </div>
+      </div>
+
+      <div class="drive-banner">
+        <div class="drive-logo"><svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg></div>
+        <div class="info"><b><span class="conn-dot"></span>مجلد معايير هيئة التقويم على درايف المدرسة</b><span>٦ مجلدات فرعية · شواهد التحقق لكل مجال من المجالات الستة</span></div>
+        <div class="drive-actions">
+          <button class="btn-drive" onclick="toggleEmbed('standards')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>عرض الملفات</button>
+          <button class="btn-drive primary" onclick="openDrive('standards')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>فتح في درايف</button>
+        </div>
+      </div>
+      <div class="drive-embed" id="embed-standards" style="display:none"></div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">المعايير المستوفاة</div><div class="kpi-val">٤٢<span class="unit">/٥٤</span></div><div class="kpi-meta"><span class="delta up">٧٧.٨٪</span></div></div>
+        <div class="kpi gold"><div class="kpi-label">مؤشرات تحت التطوير</div><div class="kpi-val">٩</div><div class="kpi-meta"><span>تحتاج شواهد إضافية</span></div></div>
+        <div class="kpi rose"><div class="kpi-label">مؤشرات ضعيفة</div><div class="kpi-val">٣</div><div class="kpi-meta"><span>خطة تحسين عاجلة</span></div></div>
+        <div class="kpi sand"><div class="kpi-label">شواهد مرفوعة</div><div class="kpi-val">٣٢٤</div><div class="kpi-meta"><span class="delta up">٨١٪</span></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">المجالات الستة للاعتماد المدرسي</h3>
+            <div class="card-sub">انقر على أي مجال لعرض المعايير الفرعية والمؤشرات</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <span class="tag green">ممتاز ٤</span>
+            <span class="tag gold">جيد ١</span>
+            <span class="tag red">يحتاج تطوير ١</span>
+          </div>
+        </div>
+
+        <div id="domains"></div>
+      </div>
+    </section>
+
+    <!-- ========== OPERATIONAL PLAN ========== -->
+    <section class="page view" id="view-operational">
+      <div class="page-head">
+        <div>
+          <h1>الخطة التشغيلية للمدرسة · ١٤٤٧هـ</h1>
+          <div class="desc">المبادرات والبرامج التشغيلية لمدرسة الساحل الأهلية مع متابعة الإنجاز الفعلي والمسؤولين والميزانية ومؤشرات قياس النجاح.</div>
+        </div>
+        <button class="btn btn-emerald">+ مبادرة جديدة</button>
+      </div>
+
+      <div class="drive-banner">
+        <div class="drive-logo"><svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg></div>
+        <div class="info"><b><span class="conn-dot"></span>مجلد الخطة التشغيلية على درايف المدرسة</b><span>وثيقة الخطة المعتمدة · المبادرات والمشاريع · تقارير المتابعة</span></div>
+        <div class="drive-actions">
+          <button class="btn-drive" onclick="toggleEmbed('operational')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>عرض الملفات</button>
+          <button class="btn-drive primary" onclick="openDrive('operational')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>فتح في درايف</button>
+        </div>
+      </div>
+      <div class="drive-embed" id="embed-operational" style="display:none"></div>
+
+      <div class="tabs" id="op-tabs">
+        <div class="tab active" data-op="all">جميع المبادرات (٦٥)</div>
+        <div class="tab" data-op="prog">قيد التنفيذ (٣١)</div>
+        <div class="tab" data-op="done">مكتمل (٢٢)</div>
+        <div class="tab" data-op="late">متأخر (٧)</div>
+        <div class="tab" data-op="planned">مخطط لها (٥)</div>
+      </div>
+
+      <div class="row balanced">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">إنجاز المحاور التشغيلية</h3>
+              <div class="card-sub">حسب المحور الاستراتيجي</div>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="ch-op-bar"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">الميزانية المعتمدة والمنفذة</h3>
+              <div class="card-sub">بالريال السعودي · للفصل الحالي</div>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="ch-budget"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <div class="card-head">
+          <h3 class="card-title">المبادرات النشطة</h3>
+        </div>
+        <div class="init-grid" id="initiatives"></div>
+      </div>
+    </section>
+
+    <!-- ========== COURSE PLANS ========== -->
+    <section class="page view" id="view-course">
+      <div class="page-head">
+        <div>
+          <h1>خطط المقررات الدراسية</h1>
+          <div class="desc">متابعة خطط المقررات للصفوف من الأول إلى السادس الابتدائي مع تقييم جودة الخطة وتحقق المعلم من التسليم وارتباطها بمعايير الإطار الوطني.</div>
+        </div>
+        <button class="btn btn-emerald">+ تحميل خطة</button>
+      </div>
+
+      <div class="drive-banner">
+        <div class="drive-logo"><svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg></div>
+        <div class="info"><b><span class="conn-dot"></span>مجلد خطط المقررات على درايف المدرسة</b><span>٦ مجلدات فرعية حسب الصفوف · يستطيع المعلمون رفع خططهم مباشرة</span></div>
+        <div class="drive-actions">
+          <button class="btn-drive" onclick="toggleEmbed('course')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>عرض الملفات</button>
+          <button class="btn-drive primary" onclick="openDrive('course')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>فتح في درايف</button>
+        </div>
+      </div>
+      <div class="drive-embed" id="embed-course" style="display:none"></div>
+
+      <div class="filter-row">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" placeholder="ابحث عن مقرر، صف، أو معلم..." />
+        </div>
+        <select style="max-width:180px"><option>كل الصفوف</option><option>الصف الأول</option><option>الصف الثاني</option><option>الصف الثالث</option><option>الصف الرابع</option><option>الصف الخامس</option><option>الصف السادس</option></select>
+        <select style="max-width:180px"><option>كل المواد</option><option>اللغة العربية</option><option>الرياضيات</option><option>العلوم</option><option>الدراسات الإسلامية</option><option>الإنجليزية</option><option>الاجتماعيات</option></select>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden">
+        <table>
+          <thead>
+            <tr><th>المقرر</th><th>الصف</th><th>المعلم</th><th>نسبة الإنجاز</th><th>جودة الخطة</th><th>آخر تحديث</th><th>الحالة</th></tr>
+          </thead>
+          <tbody id="courses-tbl"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== NAFES ========== -->
+    <section class="page view" id="view-nafes">
+      <div class="page-head">
+        <div>
+          <h1>اختبارات نافس الوطنية</h1>
+          <div class="desc">تحليل مفصل لأداء طلاب الصفوف الثالث والسادس الابتدائي في اختبار نافس الوطني، مع المقارنات الزمنية والمعيارية ومجالات التحسين.</div>
+        </div>
+        <button class="btn btn-ghost">تصدير التقرير الكامل</button>
+      </div>
+
+      <div class="drive-banner">
+        <div class="drive-logo"><svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg></div>
+        <div class="info"><b><span class="conn-dot"></span>مجلد نافس على درايف المدرسة</b><span>نتائج الدورات السابقة · خطط التحسين · بنوك الأسئلة التدريبية</span></div>
+        <div class="drive-actions">
+          <button class="btn-drive" onclick="toggleEmbed('nafes')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>عرض الملفات</button>
+          <button class="btn-drive primary" onclick="openDrive('nafes')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>فتح في درايف</button>
+        </div>
+      </div>
+      <div class="drive-embed" id="embed-nafes" style="display:none"></div>
+
+      <div class="nafes-hero">
+        <h3>أداء مدرسة الساحل في نافس ١٤٤٧هـ</h3>
+        <p>تحقق طلاب القسم الابتدائي تقدمًا ملحوظًا في اختبارات نافس الوطنية، مع تفوق في مادتي الرياضيات والعلوم على المتوسط الوطني، ومجال للتحسن في مهارات القراءة الناقدة باللغة العربية.</p>
+        <div class="nafes-stats">
+          <div class="nafes-stat"><div class="label">المتوسط الإجمالي</div><div class="num">٦٤.٢٪</div><div class="note">المتوسط الوطني ٥٨٪</div></div>
+          <div class="nafes-stat"><div class="label">عدد الطلاب المختبرين</div><div class="num">١٨٤</div><div class="note">صفان: الثالث والسادس</div></div>
+          <div class="nafes-stat"><div class="label">ترتيب المدرسة في جدة</div><div class="num">#١٢</div><div class="note">من أصل ١٤٧ مدرسة أهلية</div></div>
+        </div>
+      </div>
+
+      <div class="row two">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">الأداء حسب المادة</h3>
+              <div class="card-sub">مقارنة بالمتوسط الوطني والمستهدف</div>
+            </div>
+          </div>
+          <div id="subj-list" style="margin-top:8px"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">تطور الأداء</h3>
+              <div class="card-sub">آخر ٤ دورات اختبار</div>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="ch-nafes-line"></canvas></div>
+        </div>
+      </div>
+
+      <div class="row two">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">تحليل المهارات الفرعية - الرياضيات</h3>
+              <div class="card-sub">المجالات المعرفية المغطاة في نافس</div>
+            </div>
+          </div>
+          <div class="chart-wrap tall"><canvas id="ch-nafes-skills"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">توصيات التحسن</h3>
+              <div class="card-sub">مولّدة بناءً على تحليل الأداء</div>
+            </div>
+          </div>
+          <div class="imp-card"><div class="imp-icon urgent"><strong>١</strong></div><div><div class="imp-name">تعزيز مهارة القراءة الناقدة</div><div class="imp-meta">برنامج إثرائي ١٢ أسبوعًا · الصفوف العليا</div></div><span class="tag red">أولوية</span></div>
+          <div class="imp-card"><div class="imp-icon normal"><strong>٢</strong></div><div><div class="imp-name">ورش حل المسائل الرياضية</div><div class="imp-meta">٤ ورش · معلمو الرياضيات</div></div><span class="tag gold">قيد التنفيذ</span></div>
+          <div class="imp-card"><div class="imp-icon normal"><strong>٣</strong></div><div><div class="imp-name">اختبارات محاكاة شهرية</div><div class="imp-meta">للصفين الثالث والسادس</div></div><span class="tag gold">مخطط</span></div>
+          <div class="imp-card"><div class="imp-icon done"><strong>٤</strong></div><div><div class="imp-name">تطوير بنك أسئلة العلوم</div><div class="imp-meta">٤٢٠ سؤالًا متدرج الصعوبة</div></div><span class="tag green">مكتمل</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== STAFF ========== -->
+    <section class="page view" id="view-staff">
+      <div class="page-head">
+        <div>
+          <h1>الكادر التعليمي والإداري</h1>
+          <div class="desc">إحصائيات تفصيلية لكل موظف: الإنجاز التشغيلي، الأداء التدريسي، الزيارات الإشرافية، البرامج التدريبية، والتقييم العام وفق معايير الجودة.</div>
+        </div>
+        <div style="display:flex;gap:8px"><button class="btn btn-ghost">جدول مقارن</button><button class="btn btn-emerald">+ موظف</button></div>
+      </div>
+
+      <div class="drive-banner">
+        <div class="drive-logo"><svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg></div>
+        <div class="info"><b><span class="conn-dot"></span>مجلد الكادر التعليمي على درايف المدرسة</b><span>ملفات المعلمين · تقارير الزيارات الصفية · شهادات التطوير المهني</span></div>
+        <div class="drive-actions">
+          <button class="btn-drive" onclick="toggleEmbed('staff')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>عرض الملفات</button>
+          <button class="btn-drive primary" onclick="openDrive('staff')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>فتح في درايف</button>
+        </div>
+      </div>
+      <div class="drive-embed" id="embed-staff" style="display:none"></div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">إجمالي الكادر</div><div class="kpi-val">٤٢</div><div class="kpi-meta"><span>٣١ معلم · ١١ إداري</span></div></div>
+        <div class="kpi gold"><div class="kpi-label">متوسط أداء المعلمين</div><div class="kpi-val">٨٤<span class="unit">٪</span></div><div class="kpi-meta"><span class="delta up">▲ ٣٪</span></div></div>
+        <div class="kpi sand"><div class="kpi-label">ساعات تدريب منجزة</div><div class="kpi-val">١٫٤٢٠</div><div class="kpi-meta"><span>متوسط ٤٢ ساعة/معلم</span></div></div>
+        <div class="kpi rose"><div class="kpi-label">يحتاج متابعة</div><div class="kpi-val">٤</div><div class="kpi-meta"><span>أداء أقل من ٧٠٪</span></div></div>
+      </div>
+
+      <div class="filter-row">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" placeholder="بحث بالاسم أو المسمى..." />
+        </div>
+        <select style="max-width:180px"><option>جميع المسميات</option><option>معلم</option><option>إداري</option><option>قيادي</option></select>
+      </div>
+
+      <div class="staff-grid" id="staff-grid"></div>
+    </section>
+
+    <!-- ========== IMPROVEMENT PLANS ========== -->
+    <section class="page view" id="view-improvement">
+      <div class="page-head">
+        <div>
+          <h1>خطط التحسين</h1>
+          <div class="desc">خطط تحسين مرتبطة بالمعايير الضعيفة في تقييم الجودة وفق دورة تحسين مستمرة (تخطيط، تنفيذ، مراجعة، تحسين).</div>
+        </div>
+        <button class="btn btn-emerald">+ خطة تحسين</button>
+      </div>
+
+      <div class="drive-banner">
+        <div class="drive-logo"><svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg></div>
+        <div class="info"><b><span class="conn-dot"></span>مجلد خطط التحسين على درايف المدرسة</b><span>وثائق خطط التحسين · تقارير المتابعة · نماذج المراجعة</span></div>
+        <div class="drive-actions">
+          <button class="btn-drive" onclick="toggleEmbed('improvement')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>عرض الملفات</button>
+          <button class="btn-drive primary" onclick="openDrive('improvement')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>فتح في درايف</button>
+        </div>
+      </div>
+      <div class="drive-embed" id="embed-improvement" style="display:none"></div>
+
+      <div class="row two">
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">الخطوط الزمنية للخطط النشطة</h3>
+          </div>
+          <div class="timeline">
+            <div class="tl-item done">
+              <div class="tl-date">٢٢ شعبان ١٤٤٧هـ</div>
+              <div class="tl-title">إطلاق خطة تحسين القراءة الناقدة</div>
+              <div class="tl-desc">شملت ٦ معلمين، ١٢٠ طالبًا في الصفوف ٤-٦، نتائج أولية إيجابية.</div>
+            </div>
+            <div class="tl-item done">
+              <div class="tl-date">١٠ رمضان ١٤٤٧هـ</div>
+              <div class="tl-title">تنفيذ ورش حل المسائل غير الروتينية</div>
+              <div class="tl-desc">٤ ورش متدرجة بإشراف أ. أحمد المالكي، تقييم نهائي ٩١٪.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">١٥ شوال ١٤٤٧هـ</div>
+              <div class="tl-title">مراجعة منتصف العام لخطط المقررات</div>
+              <div class="tl-desc">جمع شواهد التحقق وتقييم جودة التنفيذ من قبل أخصائي الجودة.</div>
+            </div>
+            <div class="tl-item late">
+              <div class="tl-date">٢٠ شوال ١٤٤٧هـ</div>
+              <div class="tl-title">تطوير منظومة تقويم الطلاب الإلكترونية</div>
+              <div class="tl-desc">متأخر ٧ أيام · بانتظار اعتماد المالك للميزانية الإضافية.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">٥ ذو القعدة ١٤٤٧هـ</div>
+              <div class="tl-title">إطلاق برنامج "موهوب" للطلاب المتفوقين</div>
+              <div class="tl-desc">بالتعاون مع رائد النشاط، يستهدف ٢٤ طالبًا في الصفوف العليا.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">دورة التحسين (PDCA)</h3>
+          </div>
+          <div class="chart-wrap tall"><canvas id="ch-pdca"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <div class="card-head"><h3 class="card-title">جميع خطط التحسين</h3></div>
+        <table>
+          <thead><tr><th>الخطة</th><th>المعيار المرتبط</th><th>المسؤول</th><th>الإنجاز</th><th>الموعد</th><th>الحالة</th></tr></thead>
+          <tbody>
+            <tr><td><strong>تطوير مهارات القراءة الناقدة</strong></td><td>التعليم والتعلم - ٣.٢</td><td>أ. سارة الزهراني</td><td><div class="domain-bar" style="width:100px"><i style="width:78%"></i></div></td><td>١٥ ذو الحجة</td><td><span class="tag green">نشط</span></td></tr>
+            <tr><td><strong>تعزيز التعلم النشط</strong></td><td>التعليم والتعلم - ٢.٤</td><td>أ. خالد الدوسري</td><td><div class="domain-bar" style="width:100px"><i style="width:62%"></i></div></td><td>٣٠ ذو القعدة</td><td><span class="tag green">نشط</span></td></tr>
+            <tr><td><strong>منظومة تقويم إلكترونية</strong></td><td>التعليم والتعلم - ٣.٥</td><td>أخصائي الجودة</td><td><div class="domain-bar" style="width:100px"><i style="width:34%"></i></div></td><td>٢٠ شوال</td><td><span class="tag red">متأخر</span></td></tr>
+            <tr><td><strong>تطوير شراكة المجتمع</strong></td><td>المجتمع المدرسي - ٦.١</td><td>وكيل المدرسة</td><td><div class="domain-bar" style="width:100px"><i style="width:48%"></i></div></td><td>١ محرم</td><td><span class="tag gold">قيد التنفيذ</span></td></tr>
+            <tr><td><strong>برنامج التطوير المهني المستمر</strong></td><td>المعلمون - ٢.١</td><td>المشرف التربوي</td><td><div class="domain-bar" style="width:100px"><i style="width:88%"></i></div></td><td>قيد الإغلاق</td><td><span class="tag green">نشط</span></td></tr>
+            <tr><td><strong>تطوير بيئة التعلم الصفية</strong></td><td>البيئة الداعمة - ٦.٣</td><td>وكيل المدرسة</td><td><div class="domain-bar" style="width:100px"><i style="width:71%"></i></div></td><td>١٠ ذو الحجة</td><td><span class="tag green">نشط</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== ACTIVITY ========== -->
+    <section class="page view" id="view-activity">
+      <div class="page-head">
+        <div>
+          <h1>النشاط الطلابي</h1>
+          <div class="desc">متابعة البرامج اللاصفية وأنشطة الجوانب الشخصية والمواطنة وفقًا للمعيار الخامس من معايير الهيئة.</div>
+        </div>
+        <button class="btn btn-emerald">+ نشاط جديد</button>
+      </div>
+
+      <div class="drive-banner">
+        <div class="drive-logo"><svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg></div>
+        <div class="info"><b><span class="conn-dot"></span>مجلد النشاط الطلابي على درايف المدرسة</b><span>صور وفيديوهات الفعاليات · شهادات المسابقات · خطط الأنشطة</span></div>
+        <div class="drive-actions">
+          <button class="btn-drive" onclick="toggleEmbed('activity')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>عرض الملفات</button>
+          <button class="btn-drive primary" onclick="openDrive('activity')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>فتح في درايف</button>
+        </div>
+      </div>
+      <div class="drive-embed" id="embed-activity" style="display:none"></div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">عدد البرامج النشطة</div><div class="kpi-val">١٨</div></div>
+        <div class="kpi gold"><div class="kpi-label">نسبة المشاركة</div><div class="kpi-val">٧٤<span class="unit">٪</span></div><div class="kpi-meta"><span class="delta up">▲ ٩٪</span></div></div>
+        <div class="kpi sand"><div class="kpi-label">المسابقات الفائز فيها</div><div class="kpi-val">٧</div></div>
+        <div class="kpi rose"><div class="kpi-label">طلاب موهوبون مكتشفون</div><div class="kpi-val">٢٤</div></div>
+      </div>
+
+      <div class="row two">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">توزع المشاركة حسب فئة النشاط</h3></div>
+          <div class="chart-wrap tall"><canvas id="ch-activity"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">أبرز الأنشطة</h3></div>
+          <div class="imp-card"><div class="imp-icon done">🏆</div><div><div class="imp-name">المركز الأول · أولمبياد الرياضيات</div><div class="imp-meta">إدارة تعليم جدة - أهلي</div></div><span class="tag green">فوز</span></div>
+          <div class="imp-card"><div class="imp-icon normal">🎭</div><div><div class="imp-name">مهرجان اليوم الوطني</div><div class="imp-meta">١٤٠ مشاركة طلابية</div></div><span class="tag gold">منجز</span></div>
+          <div class="imp-card"><div class="imp-icon normal">📚</div><div><div class="imp-name">نادي القراءة الأسبوعي</div><div class="imp-meta">٧٢ طالبًا · ٢٢ كتابًا</div></div><span class="tag gold">جاري</span></div>
+          <div class="imp-card"><div class="imp-icon urgent">⚽</div><div><div class="imp-name">دوري المدرسة الرياضي</div><div class="imp-meta">يبدأ ١٢ شوال</div></div><span class="tag red">قادم</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== COUNSELING ========== -->
+    <section class="page view" id="view-counseling">
+      <div class="page-head">
+        <div>
+          <h1>التوجيه الطلابي</h1>
+          <div class="desc">منظومة التوجيه والإرشاد للجوانب السلوكية والأكاديمية والاجتماعية والصحية للطلاب.</div>
+        </div>
+      </div>
+
+      <div class="drive-banner">
+        <div class="drive-logo"><svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg></div>
+        <div class="info"><b><span class="conn-dot"></span>مجلد التوجيه الطلابي على درايف المدرسة</b><span>برامج الإرشاد · الملفات السرية · نماذج المتابعة الاجتماعية</span></div>
+        <div class="drive-actions">
+          <button class="btn-drive" onclick="toggleEmbed('counseling')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>عرض الملفات</button>
+          <button class="btn-drive primary" onclick="openDrive('counseling')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>فتح في درايف</button>
+        </div>
+      </div>
+      <div class="drive-embed" id="embed-counseling" style="display:none"></div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">حالات قيد المتابعة</div><div class="kpi-val">٢٣</div></div>
+        <div class="kpi gold"><div class="kpi-label">جلسات إرشادية شهرية</div><div class="kpi-val">٦٤</div></div>
+        <div class="kpi sand"><div class="kpi-label">برامج وقائية</div><div class="kpi-val">٨</div></div>
+        <div class="kpi rose"><div class="kpi-label">حالات حرجة</div><div class="kpi-val">٢</div></div>
+      </div>
+
+      <div class="row two">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">توزع الحالات حسب النوع</h3></div>
+          <div class="chart-wrap tall"><canvas id="ch-counseling"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">البرامج الإرشادية الجارية</h3></div>
+          <div class="imp-card"><div class="imp-icon done">🤝</div><div><div class="imp-name">برنامج المهارات الاجتماعية</div><div class="imp-meta">٤٢ طالبًا - الفصل الأول</div></div><span class="tag green">نشط</span></div>
+          <div class="imp-card"><div class="imp-icon normal">📖</div><div><div class="imp-name">برنامج تنظيم وقت الدراسة</div><div class="imp-meta">للصفوف العليا</div></div><span class="tag gold">جاري</span></div>
+          <div class="imp-card"><div class="imp-icon normal">💬</div><div><div class="imp-name">حملة التوعية ضد التنمر</div><div class="imp-meta">جميع المراحل · ٤ أسابيع</div></div><span class="tag gold">قيد التنفيذ</span></div>
+          <div class="imp-card"><div class="imp-icon urgent">🩺</div><div><div class="imp-name">برنامج صحتي حياتي</div><div class="imp-meta">بالشراكة مع الصحة المدرسية</div></div><span class="tag red">قادم</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== REPORTS ========== -->
+    <section class="page view" id="view-reports">
+      <div class="page-head">
+        <div>
+          <h1>التقارير</h1>
+          <div class="desc">تقارير دورية وتلقائية للمالك والإدارة ومكتب التعليم الأهلي وهيئة التقويم.</div>
+        </div>
+        <button class="btn btn-emerald">+ تقرير مخصص</button>
+      </div>
+
+      <div class="drive-banner">
+        <div class="drive-logo"><svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg></div>
+        <div class="info"><b><span class="conn-dot"></span>مجلد التقارير على درايف المدرسة</b><span>التقارير الفصلية · التقارير المرفوعة لمكتب التعليم الأهلي · أرشيف التقارير</span></div>
+        <div class="drive-actions">
+          <button class="btn-drive" onclick="toggleEmbed('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>عرض الملفات</button>
+          <button class="btn-drive primary" onclick="openDrive('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>فتح في درايف</button>
+        </div>
+      </div>
+      <div class="drive-embed" id="embed-reports" style="display:none"></div>
+
+      <div class="card" style="padding:0;overflow:hidden">
+        <table>
+          <thead><tr><th>التقرير</th><th>النوع</th><th>الفترة</th><th>الموجه إلى</th><th>تاريخ الإصدار</th><th>الحالة</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><strong>التقرير الفصلي للجودة الشاملة</strong></td><td><span class="tag green">رسمي</span></td><td>الفصل الأول ١٤٤٧</td><td>المالك + هيئة التقويم</td><td>٢٢ شوال ١٤٤٧</td><td><span class="tag green">معتمد</span></td><td><button class="btn btn-ghost">تنزيل</button></td></tr>
+            <tr><td><strong>تقرير نتائج نافس المفصل</strong></td><td><span class="tag gold">تحليلي</span></td><td>دورة ١٤٤٧/١</td><td>المالك + الإدارة</td><td>١٤ شوال ١٤٤٧</td><td><span class="tag green">معتمد</span></td><td><button class="btn btn-ghost">تنزيل</button></td></tr>
+            <tr><td><strong>تقرير أداء المعلمين</strong></td><td><span class="tag gold">تحليلي</span></td><td>شهري · شعبان</td><td>المدير + المالك</td><td>٣٠ شعبان ١٤٤٧</td><td><span class="tag green">معتمد</span></td><td><button class="btn btn-ghost">تنزيل</button></td></tr>
+            <tr><td><strong>تقرير الخطة التشغيلية - منتصف العام</strong></td><td><span class="tag green">رسمي</span></td><td>منتصف العام</td><td>مكتب التعليم الأهلي</td><td>قيد الإعداد</td><td><span class="tag gold">مسودة</span></td><td><button class="btn btn-ghost">إكمال</button></td></tr>
+            <tr><td><strong>تقرير مؤشرات الجودة الإجمالية</strong></td><td><span class="tag gold">تلقائي</span></td><td>أسبوعي</td><td>أخصائي الجودة</td><td>الأحد ٢٢:٠٠</td><td><span class="tag green">جدول دوري</span></td><td><button class="btn btn-ghost">عرض</button></td></tr>
+            <tr><td><strong>تقرير الأنشطة اللاصفية</strong></td><td><span class="tag gold">تحليلي</span></td><td>الفصل الأول</td><td>المدير + المالك</td><td>٢ شوال ١٤٤٧</td><td><span class="tag green">معتمد</span></td><td><button class="btn btn-ghost">تنزيل</button></td></tr>
+            <tr><td><strong>التقرير المالي للمبادرات</strong></td><td><span class="tag red">سري</span></td><td>الفصل الأول</td><td>المالك فقط</td><td>٢٥ شوال ١٤٤٧</td><td><span class="tag green">معتمد</span></td><td><button class="btn btn-ghost">عرض</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== DRIVE HUB ========== -->
+    <section class="page view" id="view-drive">
+      <div class="page-head">
+        <div>
+          <h1>مكتبة درايف · مدرسة الساحل</h1>
+          <div class="desc">المركز السحابي الموحد لجميع ملفات المدرسة. كل قسم له مجلد منظم على Google Drive، مرتبط مباشرة بصفحات المنصة، مع إمكانية الرفع والتحميل وفق الصلاحيات الممنوحة لكل دور.</div>
+        </div>
+        <button class="btn btn-emerald" onclick="window.open('https://drive.google.com','_blank')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          فتح Google Drive
+        </button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">المجلدات الرئيسية</div><div class="kpi-val">٩</div><div class="kpi-meta"><span>مرتبطة بأقسام المنصة</span></div></div>
+        <div class="kpi gold"><div class="kpi-label">المجلدات الفرعية</div><div class="kpi-val">٢٤</div><div class="kpi-meta"><span>منظمة حسب التصنيف</span></div></div>
+        <div class="kpi sand"><div class="kpi-label">حالة الاتصال</div><div class="kpi-val" style="font-size:22px;color:#22A06B"><span class="conn-dot" style="display:inline-block;width:14px;height:14px;background:#22A06B;border-radius:50%;margin-inline-end:6px"></span>متصل</div><div class="kpi-meta"><span>محقق عبر روابط المشاركة</span></div></div>
+        <div class="kpi"><div class="kpi-label">المساحة المستخدمة</div><div class="kpi-val">١٫٤<span class="unit">جيجا</span></div><div class="kpi-meta"><span>من ١٥ جيجا متاحة</span></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">المجلدات الرئيسية</h3>
+            <div class="card-sub">انقر على أي مجلد لعرض الملفات أو فتحه في درايف</div>
+          </div>
+        </div>
+        <div class="drive-hub-grid" id="drive-hub-grid"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   GOOGLE DRIVE INTEGRATION
+   ============================================================ */
+const DRIVE = {
+  operational: {
+    id: "1WBDctZC2VIMEqR9EPs-FjCzBy5N3T3Of",
+    name: "الخطة التشغيلية",
+    desc: "وثيقة الخطة المعتمدة، المبادرات، تقارير المتابعة",
+    sub: 3, files: 18, color: "#0F4D3A"
+  },
+  standards: {
+    id: "12IIgOHMUA5N4Sbg0V7F6lqpW2GEKNAbB",
+    name: "معايير هيئة التقويم",
+    desc: "شواهد المجالات الستة للاعتماد",
+    sub: 6, files: 142, color: "#176A4F"
+  },
+  course: {
+    id: "1ethxV3MvO2Nw7M2D6K-KoRI0f2Jy4eQ5",
+    name: "خطط المقررات",
+    desc: "خطط المقررات لكل صف من الأول إلى السادس",
+    sub: 6, files: 84, color: "#B08D2E"
+  },
+  nafes: {
+    id: "1WOwnpClA39P9OY8njKLe359AOhZKLwRj",
+    name: "اختبارات نافس",
+    desc: "نتائج الدورات وخطط التحسين",
+    sub: 2, files: 22, color: "#C9A96A"
+  },
+  staff: {
+    id: "1p58hRYXQpX4BujKG5sIKc9Kmbi_wVda0",
+    name: "الكادر التعليمي",
+    desc: "ملفات المعلمين والزيارات والتطوير",
+    sub: 3, files: 96, color: "#176A4F"
+  },
+  improvement: {
+    id: "1TS6h9ZE_ilSEvd9luNmduY76VHT15Ws0",
+    name: "خطط التحسين",
+    desc: "خطط التحسين الفعلية وتقارير المراجعة",
+    sub: 0, files: 14, color: "#A53A2A"
+  },
+  activity: {
+    id: "1rli9RygKOApXwM_gkbTGTAh6ECnbaTaf",
+    name: "النشاط الطلابي",
+    desc: "صور وفيديوهات وشهادات الفعاليات",
+    sub: 0, files: 38, color: "#B08D2E"
+  },
+  counseling: {
+    id: "1vyJz9QEgryyGdht2SJ8EL12iD3R4k_Vg",
+    name: "التوجيه الطلابي",
+    desc: "البرامج الإرشادية والملفات السرية",
+    sub: 0, files: 19, color: "#0F4D3A"
+  },
+  reports: {
+    id: "1c_lRwzQ51u2dmi8ztfjRYCrPADa2zGeH",
+    name: "التقارير",
+    desc: "التقارير الفصلية والتقارير الرسمية",
+    sub: 0, files: 27, color: "#3A4A41"
+  }
+};
+
+function driveLink(key){
+  return "https://drive.google.com/drive/folders/" + DRIVE[key].id;
+}
+function driveEmbed(key){
+  return "https://drive.google.com/embeddedfolderview?id=" + DRIVE[key].id + "#grid";
+}
+function openDrive(key){
+  window.open(driveLink(key), "_blank", "noopener,noreferrer");
+}
+function toggleEmbed(key){
+  const box = document.getElementById("embed-" + key);
+  if(!box) return;
+  if(box.style.display === "none" || !box.style.display){
+    box.style.display = "block";
+    if(!box.dataset.loaded){
+      box.innerHTML = '<iframe src="' + driveEmbed(key) + '" allow="autoplay" loading="lazy"></iframe>';
+      box.dataset.loaded = "1";
+    }
+    box.scrollIntoView({behavior:"smooth", block:"center"});
+  } else {
+    box.style.display = "none";
+  }
+}
+
+function renderDriveHub(){
+  const wrap = document.getElementById("drive-hub-grid");
+  if(!wrap) return;
+  const order = ["operational","standards","course","nafes","staff","improvement","activity","counseling","reports"];
+  wrap.innerHTML = order.map((k,i)=>{
+    const f = DRIVE[k];
+    const num = ["١","٢","٣","٤","٥","٦","٧","٨","٩"][i];
+    return `<div class="drive-folder">
+      <div class="folder-top">
+        <div class="folder-icon">
+          <span class="folder-num">${num}</span>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </div>
+        <div>
+          <div class="folder-name">${f.name}</div>
+          <div class="folder-desc">${f.desc}</div>
+        </div>
+      </div>
+      <div class="folder-stats">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg> ${f.sub>0?f.sub+' مجلد فرعي':'مجلد مفرد'}</span>
+        <span style="margin-inline-start:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg> ${f.files} ملف</span>
+      </div>
+      <div class="folder-actions">
+        <button class="btn-drive" onclick="event.stopPropagation();go('${k}')">الانتقال للقسم</button>
+        <button class="btn-drive primary" onclick="event.stopPropagation();openDrive('${k}')">فتح المجلد</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+const ROLES = {
+  owner:{name:"د. محمد الحربي",role:"المشرف العام (المالك)",initials:"م.ح"},
+  principal:{name:"أ. عبدالله الغامدي",role:"مدير المدرسة",initials:"ع.غ"},
+  quality:{name:"أ. ريم العمري",role:"أخصائي الجودة",initials:"ر.ع"},
+  vice:{name:"أ. سالم القرشي",role:"وكيل المدرسة",initials:"س.ق"},
+  supervisor:{name:"د. فهد الزهراني",role:"المشرف التربوي",initials:"ف.ز"},
+  activity:{name:"أ. ماجد الشهري",role:"رائد النشاط",initials:"م.ش"},
+  counselor:{name:"أ. ياسر السلمي",role:"الموجه الطلابي",initials:"ي.س"},
+  teacher:{name:"أ. خالد الدوسري",role:"معلم - رياضيات",initials:"خ.د"},
+  admin:{name:"أ. حسام الجهني",role:"إداري - شؤون الطلاب",initials:"ح.ج"},
+};
+let currentRole = "owner";
+
+/* ETEC 6 Domains */
+const DOMAINS = [
+  {n:1,name:"القيادة والإدارة المدرسية",sub:"٨ معايير · ٢٣ مؤشرًا",score:91,grade:"excellent",text:"ممتاز",
+    standards:[
+      {n:"١.١",t:"رؤية ورسالة المدرسة وقيمها",s:94,inds:[
+        {t:"وجود رؤية ورسالة موثقة ومعلنة",e:"وثيقة الرؤية المعتمدة - موقع المدرسة",r:4},
+        {t:"اشتراك المنسوبين في صياغة الرؤية",e:"محاضر اللجان - استبانات الموظفين",r:4},
+        {t:"اطلاع المجتمع المدرسي على القيم",e:"لوحات إعلانية - دليل الطالب",r:3}]},
+      {n:"١.٢",t:"التخطيط الاستراتيجي والتشغيلي",s:88,inds:[
+        {t:"وجود خطة استراتيجية ثلاثية معتمدة",e:"وثيقة الخطة + قرار اعتماد المالك",r:4},
+        {t:"الخطة التشغيلية مرتبطة بالاستراتيجية",e:"مصفوفة الربط - متابعة الإنجاز",r:4},
+        {t:"المراجعة الدورية للخطة",e:"تقارير ربع سنوية",r:3}]},
+      {n:"١.٣",t:"الحوكمة وصلاحيات اتخاذ القرار",s:92,inds:[
+        {t:"وجود هيكل تنظيمي واضح",e:"المخطط التنظيمي المعتمد",r:4},
+        {t:"وصف وظيفي لكل دور",e:"بطاقات الوصف الوظيفي",r:4}]},
+      {n:"١.٤",t:"المساءلة والتحسين المستمر",s:89,inds:[
+        {t:"نظام لمتابعة الأداء",e:"المنصة الرقمية - التقارير",r:4},
+        {t:"دورة تحسين موثقة (PDCA)",e:"خطط التحسين السنوية",r:3}]}
+    ]},
+  {n:2,name:"المعلمون",sub:"٧ معايير · ١٩ مؤشرًا",score:84,grade:"excellent",text:"ممتاز",
+    standards:[
+      {n:"٢.١",t:"التطوير المهني المستمر",s:86,inds:[
+        {t:"خطة تطوير مهني سنوية",e:"الخطة + ساعات التدريب",r:4},
+        {t:"المجتمعات المهنية للتعلم (PLC)",e:"محاضر اللقاءات الأسبوعية",r:3},
+        {t:"التغذية الراجعة من الزيارات الإشرافية",e:"نماذج المتابعة الصفية",r:4}]},
+      {n:"٢.٢",t:"الاستقرار والاحتفاظ بالمعلمين",s:82,inds:[
+        {t:"معدل الاحتفاظ السنوي ≥ ٩٠٪",e:"إحصائيات الموارد البشرية",r:3}]},
+      {n:"٢.٣",t:"الدعم والتمكين",s:84,inds:[
+        {t:"توفر بيئة عمل محفزة",e:"استبانة رضا المعلمين",r:3}]}
+    ]},
+  {n:3,name:"التعليم والتعلم",sub:"١٢ معيارًا · ٣١ مؤشرًا",score:78,grade:"good",text:"جيد",
+    standards:[
+      {n:"٣.١",t:"التخطيط للدروس",s:82,inds:[
+        {t:"خطط فصلية وأسبوعية لجميع المعلمين",e:"خطط المقررات في المنصة",r:3},
+        {t:"تنوع استراتيجيات التدريس",e:"الزيارات الصفية",r:3}]},
+      {n:"٣.٢",t:"تنفيذ الدروس وإدارة الصف",s:79,inds:[
+        {t:"التعلم النشط ومشاركة الطلاب",e:"تقارير الزيارات",r:3},
+        {t:"إدارة فعالة للوقت الصفي",e:"مؤشر استخدام الحصة",r:3}]},
+      {n:"٣.٣",t:"التقويم وقياس التعلم",s:74,inds:[
+        {t:"تنوع أساليب التقويم",e:"بنوك الأسئلة المعتمدة",r:3},
+        {t:"التغذية الراجعة للطلاب",e:"دفاتر التقويم",r:2}]}
+    ]},
+  {n:4,name:"الطلاب: تحصيلهم وتطورهم",sub:"٦ معايير · ١٤ مؤشرًا",score:81,grade:"excellent",text:"ممتاز",
+    standards:[
+      {n:"٤.١",t:"التحصيل الأكاديمي",s:84,inds:[
+        {t:"نتائج الاختبارات الفصلية",e:"تقارير نظام نور",r:4}]},
+      {n:"٤.٢",t:"الأداء في الاختبارات الوطنية (نافس)",s:79,inds:[
+        {t:"الأداء أعلى من المتوسط الوطني",e:"تقارير نافس",r:3}]}
+    ]},
+  {n:5,name:"الطلاب: تطورهم الشخصي",sub:"٥ معايير · ١٢ مؤشرًا",score:88,grade:"excellent",text:"ممتاز",
+    standards:[
+      {n:"٥.١",t:"الجوانب القيمية والوطنية",s:91,inds:[
+        {t:"برامج تعزيز الهوية الوطنية",e:"خطة الإذاعة - فعاليات اليوم الوطني",r:4}]},
+      {n:"٥.٢",t:"المهارات الحياتية والمشاركة",s:85,inds:[
+        {t:"نسبة المشاركة في الأنشطة",e:"تقارير رائد النشاط",r:3}]}
+    ]},
+  {n:6,name:"البيئة الداعمة للتعلم والمجتمع",sub:"٩ معايير · ٢٢ مؤشرًا",score:69,grade:"fair",text:"يحتاج تطوير",
+    standards:[
+      {n:"٦.١",t:"الشراكة الأسرية والمجتمعية",s:64,inds:[
+        {t:"اجتماعات مجلس الآباء الدورية",e:"محاضر المجلس",r:2},
+        {t:"برامج تطوعية مجتمعية",e:"تقارير الأنشطة",r:2}]},
+      {n:"٦.٢",t:"البيئة المادية والصحية",s:78,inds:[
+        {t:"السلامة المدرسية",e:"تقرير الدفاع المدني",r:3}]},
+      {n:"٦.٣",t:"الموارد التقنية والتعليمية",s:65,inds:[
+        {t:"توفر التقنية في الفصول",e:"جرد الأجهزة",r:2}]}
+    ]}
+];
+
+/* Initiatives */
+const INITS = [
+  {name:"تطوير منظومة التقويم الإلكترونية",owner:"أخصائي الجودة",progress:34,due:"٢٠ شوال",axis:"التحول الرقمي",status:"late"},
+  {name:"برنامج تأهيل المعلمين الجدد",owner:"المشرف التربوي",progress:88,due:"١ ذو القعدة",axis:"التطوير المهني",status:"prog"},
+  {name:"تحسين بيئة التعلم الصفية",owner:"وكيل المدرسة",progress:71,due:"١٠ ذو الحجة",axis:"البيئة المدرسية",status:"prog"},
+  {name:"تطوير شراكة المجتمع والأسرة",owner:"الموجه الطلابي",progress:48,due:"١ محرم",axis:"المجتمع المدرسي",status:"prog"},
+  {name:"بنك الأسئلة الموحد",owner:"رؤساء الأقسام",progress:100,due:"منجز",axis:"التعليم والتعلم",status:"done"},
+  {name:"برنامج موهوب الإثرائي",owner:"رائد النشاط",progress:62,due:"٢٥ ذو القعدة",axis:"الطلاب",status:"prog"},
+];
+
+/* Course plans */
+const COURSES = [
+  {c:"اللغة العربية",g:"الأول",t:"أ. منى الزهراني",p:92,q:"ممتاز",d:"قبل ٣ أيام",st:"green"},
+  {c:"الرياضيات",g:"الأول",t:"أ. سعاد الحربي",p:88,q:"ممتاز",d:"قبل ٥ أيام",st:"green"},
+  {c:"العلوم",g:"الأول",t:"أ. هند المالكي",p:84,q:"جيد جدًا",d:"قبل أسبوع",st:"green"},
+  {c:"اللغة العربية",g:"الثاني",t:"أ. أسماء العتيبي",p:90,q:"ممتاز",d:"قبل ٤ أيام",st:"green"},
+  {c:"الرياضيات",g:"الثالث",t:"أ. خالد الدوسري",p:79,q:"جيد",d:"قبل أسبوعين",st:"gold"},
+  {c:"العلوم",g:"الرابع",t:"أ. ريم القحطاني",p:54,q:"يحتاج مراجعة",d:"متأخر ٤ أيام",st:"red"},
+  {c:"الإنجليزية",g:"الرابع",t:"أ. مريم البلوي",p:81,q:"جيد جدًا",d:"قبل ٣ أيام",st:"green"},
+  {c:"الدراسات الإسلامية",g:"الخامس",t:"أ. عبدالرحمن الحازمي",p:95,q:"ممتاز",d:"قبل يومين",st:"green"},
+  {c:"الاجتماعيات",g:"الخامس",t:"أ. نوف الشمري",p:77,q:"جيد",d:"قبل أسبوع",st:"gold"},
+  {c:"الرياضيات",g:"السادس",t:"أ. أحمد المالكي",p:91,q:"ممتاز",d:"قبل يومين",st:"green"},
+  {c:"العلوم",g:"السادس",t:"أ. لمى الغامدي",p:86,q:"ممتاز",d:"قبل ٤ أيام",st:"green"},
+  {c:"اللغة العربية",g:"السادس",t:"أ. سارة الزهراني",p:83,q:"جيد جدًا",d:"قبل ٣ أيام",st:"green"},
+];
+
+/* Subjects in NAFES */
+const NAFES = [
+  {sub:"الرياضيات",sch:68,nat:55,tg:75,c:"#0F4D3A"},
+  {sub:"العلوم",sch:71,nat:58,tg:78,c:"#176A4F"},
+  {sub:"اللغة العربية - فهم المقروء",sch:62,nat:60,tg:75,c:"#B08D2E"},
+  {sub:"اللغة العربية - تعبير كتابي",sch:55,nat:54,tg:70,c:"#A85E2E"},
+];
+
+/* Staff */
+const STAFF = [
+  {n:"أ. منى الزهراني",p:"معلمة لغة عربية",ini:"م.ز",perf:94,plans:6,visits:8},
+  {n:"أ. سعاد الحربي",p:"معلمة رياضيات",ini:"س.ح",perf:91,plans:6,visits:7},
+  {n:"أ. خالد الدوسري",p:"معلم رياضيات",ini:"خ.د",perf:87,plans:5,visits:6},
+  {n:"أ. ريم القحطاني",p:"معلمة علوم",ini:"ر.ق",perf:68,plans:4,visits:9},
+  {n:"أ. أحمد المالكي",p:"معلم رياضيات",ini:"أ.م",perf:96,plans:6,visits:5},
+  {n:"أ. سارة الزهراني",p:"رئيسة قسم اللغات",ini:"س.ز",perf:93,plans:8,visits:4},
+  {n:"أ. عبدالرحمن الحازمي",p:"معلم دراسات",ini:"ع.ح",perf:89,plans:6,visits:5},
+  {n:"أ. هند المالكي",p:"معلمة علوم",ini:"ه.م",perf:85,plans:5,visits:6},
+];
+
+/* ============================================================
+   LOGIN FLOW
+   ============================================================ */
+document.querySelectorAll(".role-pill").forEach(p=>{
+  p.addEventListener("click",()=>{
+    document.querySelectorAll(".role-pill").forEach(x=>x.classList.remove("active"));
+    p.classList.add("active");
+    currentRole = p.dataset.role;
+  });
+});
+
+function enterApp(){
+  document.getElementById("login").style.display = "none";
+  document.getElementById("app").classList.add("show");
+  const r = ROLES[currentRole];
+  document.getElementById("user-name").textContent = r.name;
+  document.getElementById("user-role").textContent = r.role;
+  document.getElementById("user-avatar").textContent = r.initials;
+  renderAll();
+}
+function logout(){
+  document.getElementById("login").style.display = "grid";
+  document.getElementById("app").classList.remove("show");
+}
+
+/* ============================================================
+   NAV ROUTING
+   ============================================================ */
+const VIEW_TITLES = {
+  dashboard:"لوحة التحكم", standards:"معايير هيئة التقويم",
+  operational:"الخطة التشغيلية", course:"خطط المقررات",
+  nafes:"اختبارات نافس الوطنية", staff:"الكادر التعليمي",
+  improvement:"خطط التحسين", activity:"النشاط الطلابي",
+  counseling:"التوجيه الطلابي", reports:"التقارير",
+  drive:"مكتبة درايف"
+};
+document.querySelectorAll(".nav a").forEach(a=>{
+  a.addEventListener("click",(e)=>{e.preventDefault(); go(a.dataset.view);});
+});
+function go(v){
+  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.view===v));
+  document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
+  document.getElementById("view-"+v).classList.add("active");
+  document.getElementById("crumb").textContent = VIEW_TITLES[v];
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* Operational tabs */
+document.querySelectorAll('#op-tabs .tab').forEach(t=>{
+  t.addEventListener("click",()=>{
+    document.querySelectorAll('#op-tabs .tab').forEach(x=>x.classList.remove("active"));
+    t.classList.add("active");
+    renderInits(t.dataset.op);
+  });
+});
+
+/* ============================================================
+   RENDER FUNCTIONS
+   ============================================================ */
+function renderDomains(){
+  const wrap = document.getElementById("domains");
+  wrap.innerHTML = DOMAINS.map(d=>{
+    const inds = d.standards.map(s=>{
+      const indHtml = s.inds.map(i=>{
+        let dots="";
+        for(let k=0;k<4;k++) dots += `<i class="${k<i.r?'on':''}">${k<i.r?'✓':''}</i>`;
+        return `<div class="indicator">
+          <div><div class="ind-text">${i.t}</div><div class="ind-evidence">شاهد: ${i.e}</div></div>
+          <div class="ind-rate">${dots}</div>
+          <span class="tag ${i.r>=4?'green':i.r===3?'gold':'red'}">${i.r}/٤</span>
+        </div>`;
+      }).join("");
+      return `<div class="standard">
+        <div class="standard-head" onclick="this.parentElement.classList.toggle('open')">
+          <div class="standard-num">${s.n}</div>
+          <div><div class="standard-title">${s.t}</div></div>
+          <div class="standard-score">${s.s}<small>٪</small></div>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="standard-body">${indHtml}</div>
+      </div>`;
+    }).join("");
+    return `<div class="domain">
+      <div class="domain-num">${d.n}</div>
+      <div>
+        <div class="domain-name">${d.name}</div>
+        <div class="domain-meta">${d.sub}</div>
+      </div>
+      <div>
+        <div class="domain-bar"><i style="width:${d.score}%"></i></div>
+      </div>
+      <div>
+        <div class="domain-score">${d.score}<small>٪</small></div>
+        <div class="grade ${d.grade}">${d.text}</div>
+      </div>
+    </div>
+    <div style="padding:8px 12px 16px 12px;display:none" class="domain-standards" id="dom-${d.n}">${inds}</div>`;
+  }).join("");
+
+  document.querySelectorAll(".domain").forEach((el,i)=>{
+    el.addEventListener("click",(e)=>{
+      const id = "dom-"+(i+1);
+      const c = document.getElementById(id);
+      if(c) c.style.display = c.style.display==="none"?"block":"none";
+    });
+  });
+}
+
+function renderInits(filter="all"){
+  const list = filter==="all" ? INITS : INITS.filter(i=>i.status===filter);
+  document.getElementById("initiatives").innerHTML = list.map(i=>`
+    <div class="init">
+      <div class="init-head">
+        <div>
+          <div class="init-name">${i.name}</div>
+          <div class="init-owner">المسؤول: ${i.owner} · المحور: ${i.axis}</div>
+        </div>
+        <span class="tag ${i.status==='done'?'green':i.status==='late'?'red':'gold'}">${
+          i.status==='done'?'مكتمل':i.status==='late'?'متأخر':'قيد التنفيذ'
+        }</span>
+      </div>
+      <div class="init-bar"><i style="width:${i.progress}%"></i></div>
+      <div class="init-foot"><span>الإنجاز: ${i.progress}٪</span><span>الموعد: ${i.due}</span></div>
+    </div>
+  `).join("") || `<div style="padding:30px;text-align:center;color:var(--muted)">لا توجد مبادرات في هذه الفئة</div>`;
+}
+
+function renderCourses(){
+  document.getElementById("courses-tbl").innerHTML = COURSES.map(c=>`
+    <tr>
+      <td><strong>${c.c}</strong></td>
+      <td>${c.g}</td>
+      <td>${c.t}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="domain-bar" style="width:80px"><i style="width:${c.p}%"></i></div>
+          <span>${c.p}٪</span>
+        </div>
+      </td>
+      <td><span class="tag ${c.st==='green'?'green':c.st==='gold'?'gold':'red'}">${c.q}</span></td>
+      <td><span style="color:var(--muted);font-size:12.5px">${c.d}</span></td>
+      <td><span class="tag ${c.st==='green'?'green':c.st==='gold'?'gold':'red'}">${c.st==='green'?'معتمد':c.st==='gold'?'مراجعة':'متأخر'}</span></td>
+    </tr>`).join("");
+}
+
+function renderSubjects(){
+  document.getElementById("subj-list").innerHTML = NAFES.map(s=>`
+    <div class="subj-row">
+      <div><strong>${s.sub}</strong></div>
+      <div>
+        <div class="subj-bar"><i style="width:${s.sch}%;background:${s.c}"></i></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">المتوسط الوطني: ${s.nat}٪ · المستهدف: ${s.tg}٪</div>
+      </div>
+      <div style="font-family:Reem Kufi Fun;font-weight:700;font-size:18px;color:${s.c}">${s.sch}٪</div>
+      <div><span class="tag ${s.sch>=s.tg?'green':s.sch>=s.nat?'gold':'red'}">${s.sch>=s.tg?'متجاوز':s.sch>=s.nat?'فوق الوطني':'يحتاج تحسن'}</span></div>
+    </div>
+  `).join("");
+}
+
+function renderStaff(){
+  document.getElementById("staff-grid").innerHTML = STAFF.map(s=>`
+    <div class="staff">
+      <div class="staff-top">
+        <div class="staff-avatar">${s.ini}</div>
+        <div>
+          <div class="staff-name">${s.n}</div>
+          <div class="staff-pos">${s.p}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div class="domain-bar" style="flex:1"><i style="width:${s.perf}%"></i></div>
+        <div style="font-family:Reem Kufi Fun;font-weight:700;color:${s.perf>=85?'#0F4D3A':s.perf>=70?'#B08D2E':'#A53A2A'}">${s.perf}٪</div>
+      </div>
+      <div class="staff-stats">
+        <div class="staff-stat"><div class="v">${s.plans}</div><div class="l">خطط مسلّمة</div></div>
+        <div class="staff-stat"><div class="v">${s.visits}</div><div class="l">زيارات صفية</div></div>
+        <div class="staff-stat"><div class="v">${Math.round(s.perf*0.45)}</div><div class="l">ساعة تدريب</div></div>
+      </div>
+    </div>
+  `).join("");
+}
+
+/* ============================================================
+   CHARTS
+   ============================================================ */
+let charts = {};
+function makeCharts(){
+  Object.values(charts).forEach(c=>c.destroy?.());
+  charts = {};
+
+  Chart.defaults.font.family = "Tajawal, sans-serif";
+  Chart.defaults.color = "#3A4A41";
+
+  // Radar
+  const r = document.getElementById("ch-radar");
+  if(r) charts.radar = new Chart(r,{type:"radar",data:{
+    labels:["القيادة والإدارة","المعلمون","التعليم والتعلم","تحصيل الطلاب","التطور الشخصي","البيئة الداعمة"],
+    datasets:[
+      {label:"الفصل الحالي",data:[91,84,78,81,88,69],backgroundColor:"rgba(15,77,58,.18)",borderColor:"#0F4D3A",borderWidth:2,pointBackgroundColor:"#0F4D3A",pointRadius:4},
+      {label:"الفصل السابق",data:[86,80,72,76,84,64],backgroundColor:"rgba(176,141,46,.12)",borderColor:"#B08D2E",borderWidth:2,borderDash:[4,4],pointBackgroundColor:"#B08D2E",pointRadius:3}
+    ]},
+    options:{plugins:{legend:{position:"bottom",labels:{padding:14,boxWidth:14}}},
+    scales:{r:{beginAtZero:true,max:100,grid:{color:"#E6DFCF"},angleLines:{color:"#E6DFCF"},pointLabels:{font:{size:12,weight:600},color:"#1B2A24"},ticks:{display:false}}}}
+  });
+
+  // Doughnut
+  const d = document.getElementById("ch-doughnut");
+  if(d) charts.dough = new Chart(d,{type:"doughnut",data:{
+    labels:["مكتمل","قيد التنفيذ","متأخر","مخطط"],
+    datasets:[{data:[22,31,7,5],backgroundColor:["#0F4D3A","#B08D2E","#A53A2A","#C9A96A"],borderWidth:0}]},
+    options:{plugins:{legend:{position:"bottom",labels:{padding:14,boxWidth:12}}},cutout:"68%"}
+  });
+
+  // Line - Yearly trend
+  const l = document.getElementById("ch-line");
+  if(l) charts.line = new Chart(l,{type:"line",data:{
+    labels:["محرم","صفر","ربيع ١","ربيع ٢","جمادى ١","جمادى ٢","رجب","شعبان","رمضان","شوال"],
+    datasets:[
+      {label:"الجودة الإجمالية",data:[78,80,82,83,85,84,86,87,87,87.4],borderColor:"#0F4D3A",backgroundColor:"rgba(15,77,58,.08)",fill:true,tension:.35,borderWidth:2.5},
+      {label:"إنجاز الخطة",data:[12,22,30,38,45,52,58,63,68,72],borderColor:"#B08D2E",backgroundColor:"rgba(176,141,46,.08)",fill:true,tension:.35,borderWidth:2.5}
+    ]},
+    options:{plugins:{legend:{position:"bottom",labels:{padding:14,boxWidth:14}}},
+    scales:{y:{beginAtZero:true,max:100,grid:{color:"#E6DFCF"}},x:{grid:{display:false}}}}
+  });
+
+  // Operational bar
+  const ob = document.getElementById("ch-op-bar");
+  if(ob) charts.op = new Chart(ob,{type:"bar",data:{
+    labels:["القيادة","المعلمون","التعليم والتعلم","الطلاب","البيئة","المجتمع"],
+    datasets:[{label:"المخطط",data:[12,8,18,10,9,8],backgroundColor:"#D9D2BF"},
+              {label:"المنجز",data:[10,7,13,8,5,4],backgroundColor:"#0F4D3A"}]},
+    options:{plugins:{legend:{position:"bottom",labels:{padding:14,boxWidth:14}}},
+    scales:{y:{beginAtZero:true,grid:{color:"#E6DFCF"}},x:{grid:{display:false}}}}
+  });
+
+  // Budget
+  const bg = document.getElementById("ch-budget");
+  if(bg) charts.bud = new Chart(bg,{type:"bar",data:{
+    labels:["التطوير المهني","البيئة المدرسية","الأنشطة","التقنية","المتفوقين","التوجيه"],
+    datasets:[
+      {label:"المعتمد",data:[180,220,140,260,90,70],backgroundColor:"rgba(176,141,46,.4)",borderColor:"#B08D2E",borderWidth:1},
+      {label:"المنفذ",data:[152,184,118,98,72,55],backgroundColor:"#0F4D3A"}
+    ]},
+    options:{indexAxis:"y",plugins:{legend:{position:"bottom",labels:{padding:14,boxWidth:14}}},
+    scales:{x:{beginAtZero:true,grid:{color:"#E6DFCF"},ticks:{callback:v=>v+"K"}},y:{grid:{display:false}}}}
+  });
+
+  // NAFES line
+  const nl = document.getElementById("ch-nafes-line");
+  if(nl) charts.nl = new Chart(nl,{type:"line",data:{
+    labels:["١٤٤٤/١","١٤٤٤/٢","١٤٤٥","١٤٤٦","١٤٤٧"],
+    datasets:[
+      {label:"الساحل الأهلية",data:[54,57,60,62,64.2],borderColor:"#0F4D3A",backgroundColor:"rgba(15,77,58,.08)",fill:true,tension:.3,borderWidth:2.5,pointRadius:5},
+      {label:"المتوسط الوطني",data:[50,52,54,56,58],borderColor:"#B08D2E",borderDash:[5,5],borderWidth:2,pointRadius:4}
+    ]},
+    options:{plugins:{legend:{position:"bottom"}},scales:{y:{beginAtZero:false,min:40,max:80,grid:{color:"#E6DFCF"}}}}
+  });
+
+  // NAFES skills
+  const ns = document.getElementById("ch-nafes-skills");
+  if(ns) charts.ns = new Chart(ns,{type:"bar",data:{
+    labels:["الأعداد والعمليات","الجبر والأنماط","الهندسة والقياس","البيانات والاحتمالات","حل المسائل"],
+    datasets:[
+      {label:"الأداء",data:[74,68,66,62,58],backgroundColor:["#0F4D3A","#176A4F","#B08D2E","#C9A96A","#A53A2A"]},
+      {label:"المستهدف",data:[80,80,75,75,70],type:"line",borderColor:"#1B2A24",borderDash:[4,4],borderWidth:2,pointRadius:0}
+    ]},
+    options:{plugins:{legend:{position:"bottom"}},scales:{y:{beginAtZero:true,max:100,grid:{color:"#E6DFCF"}},x:{grid:{display:false}}}}
+  });
+
+  // PDCA
+  const pd = document.getElementById("ch-pdca");
+  if(pd) charts.pd = new Chart(pd,{type:"polarArea",data:{
+    labels:["تخطيط Plan","تنفيذ Do","مراجعة Check","تحسين Act"],
+    datasets:[{data:[28,22,16,14],backgroundColor:["rgba(15,77,58,.7)","rgba(23,106,79,.7)","rgba(176,141,46,.7)","rgba(201,169,106,.7)"]}]},
+    options:{plugins:{legend:{position:"bottom"}},scales:{r:{grid:{color:"#E6DFCF"},ticks:{display:false}}}}
+  });
+
+  // Activity
+  const ac = document.getElementById("ch-activity");
+  if(ac) charts.ac = new Chart(ac,{type:"doughnut",data:{
+    labels:["رياضي","ثقافي","علمي","فني","اجتماعي","قرآني"],
+    datasets:[{data:[24,18,22,14,12,10],backgroundColor:["#0F4D3A","#176A4F","#B08D2E","#C9A96A","#A53A2A","#3A4A41"],borderWidth:0}]},
+    options:{plugins:{legend:{position:"bottom",labels:{padding:14,boxWidth:12}}},cutout:"60%"}
+  });
+
+  // Counseling
+  const co = document.getElementById("ch-counseling");
+  if(co) charts.co = new Chart(co,{type:"bar",data:{
+    labels:["أكاديمي","سلوكي","اجتماعي","أسري","صحي","نفسي"],
+    datasets:[{label:"الحالات",data:[8,5,4,3,2,1],backgroundColor:"#0F4D3A"}]},
+    options:{indexAxis:"y",plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,grid:{color:"#E6DFCF"}},y:{grid:{display:false}}}}
+  });
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function renderAll(){
+  renderDomains();
+  renderInits("all");
+  renderCourses();
+  renderSubjects();
+  renderStaff();
+  renderDriveHub();
+  setTimeout(makeCharts,80);
+}
+</script>
+</body>
+</html>
